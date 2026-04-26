@@ -6,6 +6,7 @@ import { Court } from './courts/court.entity';
 import { Booking } from './bookings/booking.entity';
 import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './users/users.module';
+import { CourtsModule } from './courts/courts.module';
 
 @Module({
   imports: [
@@ -26,6 +27,7 @@ import { UsersModule } from './users/users.module';
     }),
     AuthModule,
     UsersModule,
+    CourtsModule,
   ],
 })
 export class AppModule {}
