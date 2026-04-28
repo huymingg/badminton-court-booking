@@ -1,0 +1,102 @@
+:root {
+  --primary: #16a34a;
+  --primary-dark: #15803d;
+  --primary-light: #dcfce7;
+  --secondary: #f0fdf4;
+  --accent: #22c55e;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #f0fdf4;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.btn-green {
+  background: linear-gradient(135deg, #16a34a, #22c55e);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-green:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(22,163,74,0.4);
+  color: white;
+}
+
+.court-card {
+  border: none;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.3s;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.court-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(22,163,74,0.15);
+}
+
+.navbar-green {
+  background: linear-gradient(135deg, #15803d, #16a34a) !important;
+  box-shadow: 0 2px 12px rgba(22,163,74,0.3);
+}
+
+.badge-available {
+  background: #dcfce7;
+  color: #16a34a;
+  border: 1px solid #bbf7d0;
+  border-radius: 20px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badge-unavailable {
+  background: #fee2e2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+  border-radius: 20px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.search-box {
+  border-radius: 12px !important;
+  border: 2px solid #bbf7d0 !important;
+  padding: 10px 16px !important;
+}
+.search-box:focus {
+  border-color: #16a34a !important;
+  box-shadow: 0 0 0 3px rgba(22,163,74,0.1) !important;
+}
+
+.price-tag {
+  background: linear-gradient(135deg, #dcfce7, #f0fdf4);
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+  padding: 6px 12px;
+  color: #15803d;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.hero-banner {
+  background: linear-gradient(135deg, #15803d 0%, #16a34a 50%, #22c55e 100%);
+  color: white;
+  padding: 40px 0;
+  margin-bottom: 32px;
+}
+
+.stat-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  border: 1px solid #dcfce7;
+}
