@@ -198,48 +198,94 @@ export default function BookingPage() {
           </div>
 
           {/* Lịch đã đặt trong ngày */}
-          <div className="col-md-5">
-            <div className="card border-0 shadow-sm" style={{ borderRadius: 16 }}>
-              <div className="card-body p-4">
-                <h5 className="fw-bold mb-3">
-                  📋 Lịch đã đặt ngày {form.date}
-                </h5>
-                {schedule.length === 0 ? (
-                  <div className="text-center py-4">
-                    <div style={{ fontSize: 40 }}>✅</div>
-                    <p className="text-muted mt-2">Chưa có lịch nào trong ngày này</p>
-                  </div>
-                ) : (
-                  <div className="d-flex flex-column gap-2">
-                    {schedule.map((b) => (
-                      <div
-                        key={b.id}
-                        style={{
-                          background: '#fee2e2',
-                          border: '1px solid #fecaca',
-                          borderRadius: 10,
-                          padding: '10px 14px',
-                        }}
-                      >
-                        <div className="fw-semibold" style={{ color: '#dc2626' }}>
-                          🕐 {formatTime(b.startTime)} — {formatTime(b.endTime)}
-                        </div>
-                        <div style={{ color: '#6b7280', fontSize: 13 }}>Đã được đặt</div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-
-                {/* Giá sân */}
-                <div className="mt-4 p-3" style={{ background: '#f0fdf4', borderRadius: 10 }}>
-                  <div className="fw-semibold mb-2" style={{ color: '#16a34a' }}>💡 Thông tin giá</div>
-                  <div style={{ fontSize: 14, color: '#6b7280' }}>
-                    Giá thuê: <strong>{formatPrice(court?.pricePerHour)}</strong> / giờ
-                  </div>
-                </div>
+          {/* Cột phải - Lịch + QR */}
+<div className="col-md-5">
+  {/* Lịch đã đặt */}
+  <div className="card border-0 shadow-sm mb-4" style={{ borderRadius: 16 }}>
+    <div className="card-body p-4">
+      <h5 className="fw-bold mb-3">
+        📋 Lịch đã đặt ngày {form.date}
+      </h5>
+      {schedule.length === 0 ? (
+        <div className="text-center py-4">
+          <div style={{ fontSize: 40 }}>✅</div>
+          <p className="text-muted mt-2">Chưa có lịch nào trong ngày này</p>
+        </div>
+      ) : (
+        <div className="d-flex flex-column gap-2">
+          {schedule.map((b) => (
+            <div
+              key={b.id}
+              style={{
+                background: '#fee2e2',
+                border: '1px solid #fecaca',
+                borderRadius: 10,
+                padding: '10px 14px',
+              }}
+            >
+              <div className="fw-semibold" style={{ color: '#dc2626' }}>
+                🕐 {formatTime(b.startTime)} — {formatTime(b.endTime)}
               </div>
+              <div style={{ color: '#6b7280', fontSize: 13 }}>Đã được đặt</div>
             </div>
-          </div>
+          ))}
+        </div>
+      )}
+    </div>
+  </div>
+
+  {/* QR Thanh toán */}
+  <div className="card border-0 shadow-sm" style={{ borderRadius: 16, overflow: 'hidden' }}>
+    <div style={{
+      background: 'linear-gradient(135deg, #15803d, #22c55e)',
+      padding: '16px 20px',
+    }}>
+      <h5 className="text-white fw-bold mb-0">💳 Thanh toán chuyển khoản</h5>
+    </div>
+    <div className="card-body p-4 text-center">
+      {/* QR Code dùng VietQR API */}
+      <img
+        src={`https://img.vietqr.io/image/ICB-98882666-compact2.png?amount=${calcTotal()}&addInfo=${encodeURIComponent(`Dat san ${court?.name} ${form.date} ${form.startTime}-${form.endTime}`)}&accountName=${encodeURIComponent('NHAM MINH HUY')}`}
+        alt="QR Thanh toán"
+        style={{
+          width: '100%',
+          maxWidth: 240,
+          borderRadius: 12,
+          border: '3px solid #dcfce7',
+        }}
+      />
+
+      {/* Thông tin tài khoản */}
+      <div className="mt-3 text-start">
+        <div className="d-flex justify-content-between py-2" style={{ borderBottom: '1px solid #e5e7eb' }}>
+          <span style={{ color: '#6b7280', fontSize: 13 }}>Ngân hàng</span>
+          <span className="fw-semibold" style={{ fontSize: 13 }}>VietinBank</span>
+        </div>
+        <div className="d-flex justify-content-between py-2" style={{ borderBottom: '1px solid #e5e7eb' }}>
+          <span style={{ color: '#6b7280', fontSize: 13 }}>Số tài khoản</span>
+          <span className="fw-semibold" style={{ fontSize: 13 }}>98882666</span>
+        </div>
+        <div className="d-flex justify-content-between py-2" style={{ borderBottom: '1px solid #e5e7eb' }}>
+          <span style={{ color: '#6b7280', fontSize: 13 }}>Chủ tài khoản</span>
+          <span className="fw-semibold" style={{ fontSize: 13 }}>NHÂM MINH HUY</span>
+        </div>
+        <div className="d-flex justify-content-between py-2">
+          <span style={{ color: '#6b7280', fontSize: 13 }}>Số tiền</span>
+          <span className="fw-bold" style={{ fontSize: 14, color: '#16a34a' }}>
+            {formatPrice(calcTotal())}
+          </span>
+        </div>
+        <div className="mt-2 p-2" style={{ background: '#f0fdf4', borderRadius: 8, fontSize: 12, color: '#6b7280' }}>
+          📝 Nội dung: <strong>Dat san {court?.name} {form.date} {form.startTime}-{form.endTime}</strong>
+        </div>
+      </div>
+
+      <p className="mt-3 mb-0" style={{ fontSize: 12, color: '#6b7280' }}>
+        Quét mã QR bằng app ngân hàng bất kỳ để thanh toán
+      </p>
+    </div>
+  </div>
+</div>
         </div>
       </div>
     </div>
