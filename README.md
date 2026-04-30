@@ -92,27 +92,32 @@ npm run dev
 Frontend chạy tại: `http://localhost:3000`
 
 ## 📁 Cấu trúc project
+
+```
 badminton-court-booking/
+│
 ├── backend/                 # NestJS API
-│   ├── src/
-│   │   ├── auth/           # Đăng ký, đăng nhập, JWT
-│   │   ├── users/          # Quản lý user
-│   │   ├── courts/         # Quản lý sân
-│   │   ├── bookings/       # Đặt sân, hủy lịch
-│   │   ├── app.module.ts
-│   │   └── main.ts
-│   └── .env
+│   └── src/
+│       ├── auth/            # Đăng ký, đăng nhập, JWT
+│       ├── users/           # Quản lý user
+│       ├── courts/          # Quản lý sân
+│       ├── bookings/        # Đặt sân, hủy lịch
+│       ├── app.module.ts
+│       └── main.ts
+│
 ├── frontend/                # NextJS
 │   ├── app/
-│   │   ├── login/          # Trang đăng nhập
-│   │   ├── register/       # Trang đăng ký
-│   │   ├── courts/         # Danh sách sân
-│   │   ├── booking/[id]/   # Đặt sân
-│   │   ├── my-bookings/    # Lịch của tôi
-│   │   └── admin/courts/   # Quản lý sân (Admin)
+│   │   ├── login/           # Trang đăng nhập
+│   │   ├── register/        # Trang đăng ký
+│   │   ├── courts/          # Danh sách sân
+│   │   ├── booking/[id]/    # Đặt sân
+│   │   ├── my-bookings/     # Lịch của tôi
+│   │   └── admin/courts/    # Quản lý sân (Admin)
 │   └── lib/
-│       └── axios.ts        # Cấu hình API
+│       └── axios.ts         # Cấu hình API
+│
 └── README.md
+```
 
 ## 🔑 API Endpoints
 
