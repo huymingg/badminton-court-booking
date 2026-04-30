@@ -67,14 +67,12 @@ export default function CourtsPage() {
               📋 Lịch của tôi
             </button>
             <div className="d-flex align-items-center gap-2 ms-2">
-              <div
-                style={{
-                  width: 34, height: 34, borderRadius: '50%',
-                  background: 'rgba(255,255,255,0.25)',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  color: 'white', fontWeight: 700, fontSize: 14
-                }}
-              >
+              <div style={{
+                width: 34, height: 34, borderRadius: '50%',
+                background: 'rgba(255,255,255,0.25)',
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                color: 'white', fontWeight: 700, fontSize: 14
+              }}>
                 {user?.fullName?.charAt(0)}
               </div>
               <span className="text-white fw-semibold d-none d-md-inline" style={{ fontSize: 14 }}>
@@ -157,13 +155,23 @@ export default function CourtsPage() {
           <>
             <div className="row g-4">
               {courts.map((court) => (
-                <div key={court.id} className="col-md-4">
-                  <div className="court-card card h-100">
-                    {/* Card header màu xanh */}
+                <div key={court.id} className="col-md-4 d-flex">
+                  <div style={{
+                    background: 'white',
+                    borderRadius: 16,
+                    overflow: 'hidden',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    width: '100%',
+                    boxShadow: '0 2px 8px rgba(0,0,0,0.08)',
+                    transition: 'all 0.3s',
+                  }}
+                    className="court-card"
+                  >
+                    {/* Header xanh */}
                     <div style={{
                       background: 'linear-gradient(135deg, #15803d, #22c55e)',
                       padding: '20px',
-                      position: 'relative'
                     }}>
                       <div className="d-flex justify-content-between align-items-start">
                         <div>
@@ -171,40 +179,41 @@ export default function CourtsPage() {
                           <h5 className="text-white fw-bold mb-0 mt-1">{court.name}</h5>
                         </div>
                         <span className={court.isAvailable ? 'badge-available' : 'badge-unavailable'}>
-                          {court.isAvailable ? '✓ Còn trống' : '✗ Đã đầy'}
+                          {court.isAvailable ? '✓ Hoạt động' : '✗ Tạm đóng'}
                         </span>
                       </div>
                     </div>
 
-                    <div className="card-body" style={{ background: 'white' }}>
-                      <div className="d-flex flex-column gap-2 mb-3">
+                    {/* Detail - tự giãn */}
+                    <div style={{ padding: '16px 20px', flex: 1 }}>
+                      <div className="d-flex flex-column gap-2">
                         <div className="d-flex align-items-center gap-2" style={{ color: '#6b7280', fontSize: 14 }}>
-                          <span>📍</span>
-                          <span>{court.location}</span>
+                          <span>📍</span><span>{court.location}</span>
                         </div>
                         <div className="d-flex align-items-center gap-2" style={{ color: '#6b7280', fontSize: 14 }}>
                           <span>🏸</span>
                           <span>{court.courtType === 'double' ? 'Sân đôi' : 'Sân đơn'}</span>
                         </div>
                         {court.description && (
-                          <div className="d-flex align-items-center gap-2" style={{ color: '#6b7280', fontSize: 14 }}>
-                            <span>📝</span>
-                            <span>{court.description}</span>
+                          <div className="d-flex align-items-start gap-2" style={{ color: '#6b7280', fontSize: 14 }}>
+                            <span>📝</span><span>{court.description}</span>
                           </div>
                         )}
                       </div>
+                    </div>
 
+                    {/* Giá + nút - luôn ở dưới */}
+                    <div style={{ padding: '0 20px 20px' }}>
                       <div className="price-tag mb-3">
                         💰 {formatPrice(court.pricePerHour)} / giờ
                       </div>
-
                       <button
                         className="btn btn-green w-100"
                         onClick={() => router.push(`/booking/${court.id}`)}
                         disabled={!court.isAvailable}
                         style={{ opacity: court.isAvailable ? 1 : 0.5 }}
                       >
-                        {court.isAvailable ? '🏸 Đặt sân ngay' : 'Sân đã đầy'}
+                        {court.isAvailable ? '🏸 Đặt sân ngay' : '🔧 Sân tạm đóng'}
                       </button>
                     </div>
                   </div>
